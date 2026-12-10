@@ -102,6 +102,10 @@ class Kayan_URL {
 	 * @return string
 	 */
 	public function build_language_first( $country, $lang, $slug = '/' ) {
+		if ( function_exists( 'kayan_i18n_build_url' ) ) {
+			return kayan_i18n_build_url( $country, $lang, $slug );
+		}
+
 		$base    = trailingslashit( home_url() );
 		$country = $this->countries->normalize( $country );
 		$lang    = $this->languages->normalize( $lang );
@@ -132,6 +136,10 @@ class Kayan_URL {
 	 * @return string
 	 */
 	public function build_legacy( $country, $lang, $slug = '/' ) {
+		if ( function_exists( 'kayan_i18n_build_url' ) ) {
+			return kayan_i18n_build_url( $country, $lang, $slug );
+		}
+
 		$base         = trailingslashit( home_url() );
 		$country_path = trim( $this->countries->get_path( $country ), '/' );
 		$slug         = ( $slug && '/' !== $slug ) ? '/' . trim( (string) $slug, '/' ) : '';

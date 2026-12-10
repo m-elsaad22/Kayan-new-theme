@@ -71,8 +71,8 @@ if ( ! function_exists( 'kayan_seed_home_defaults' ) ) {
 				array( 'icon'=>'<i class="fas fa-bolt"></i>',             'title'=>'استجابة سريعة',  'desc'=>'نصل إليك خلال ساعة في حالات الطوارئ.' ),
 				array( 'icon'=>'<i class="fas fa-file-contract"></i>',    'title'=>'ضمان حقيقي',     'desc'=>'ضمان مكتوب وموثّق لجميع الأعمال.' ),
 				array( 'icon'=>'<i class="fas fa-tags"></i>',             'title'=>'أسعار تنافسية',  'desc'=>'أفضل جودة بأفضل سعر وبدون رسوم خفية.' ),
-				array( 'icon'=>'<i class="fas fa-map-location-dot"></i>', 'title'=>'تغطية شاملة',    'desc'=>'جميع إمارات الدولة السبع بلا استثناء.' ),
-				array( 'icon'=>'<i class="fas fa-award"></i>',            'title'=>'خبرة 12 عاماً',  'desc'=>'سجل حافل في السوق الإماراتي.' ),
+				array( 'icon'=>'<i class="fas fa-map-location-dot"></i>', 'title'=>'تغطية شاملة',    'desc'=>( function_exists( 'kayan_i18n_country_regions' ) ? kayan_i18n_country_regions() : 'جميع مناطق الدولة' ) . '.' ),
+				array( 'icon'=>'<i class="fas fa-award"></i>',            'title'=>'خبرة 12 عاماً',  'desc'=>'سجل حافل في السوق المحلي.' ),
 				array( 'icon'=>'<i class="fas fa-headset"></i>',          'title'=>'دعم مستمر',      'desc'=>'خدمة عملاء على مدار الساعة 24/7.' ),
 				),
 			),
@@ -81,7 +81,7 @@ if ( ! function_exists( 'kayan_seed_home_defaults' ) ) {
 			'rukn_stats' => array(
 				'before_title' => 'أرقامنا',
 				'title' => 'أرقام تتحدث عن جودتنا',
-				'content' => 'ثقة الآلاف من العملاء في جميع أنحاء الإمارات.',
+				'content' => 'ثقة الآلاف من العملاء في ' . ( function_exists( 'kayan_i18n_country_in_phrase' ) ? kayan_i18n_country_in_phrase() : 'المنطقة' ) . '.',
 				'stats_items' => array(
 				array( 'icon'=>'<i class="fas fa-users"></i>',      'number'=>'15000', 'suffix'=>'+', 'decimals'=>'', 'static_text'=>'', 'label'=>'عميل راضٍ' ),
 				array( 'icon'=>'<i class="fas fa-briefcase"></i>',  'number'=>'30000', 'suffix'=>'+', 'decimals'=>'', 'static_text'=>'', 'label'=>'خدمة منجزة' ),
@@ -105,7 +105,7 @@ if ( ! function_exists( 'kayan_seed_home_defaults' ) ) {
 			'rukn_cases' => array(
 				'before_title' => 'قصص النجاح',
 				'title' => 'قصص نجاح حقيقية من {%مشاريعنا%}',
-				'content' => 'تعرف على كيفية حل المشكلات المعقدة وتحقيق نتائج مميزة لعملائنا في مختلف إمارات الإمارات.',
+				'content' => 'تعرف على كيفية حل المشكلات المعقدة وتحقيق نتائج مميزة لعملائنا في ' . ( function_exists( 'kayan_i18n_country_in_phrase' ) ? kayan_i18n_country_in_phrase() : 'المنطقة' ) . '.',
 				'label_problem' => 'المشكلة',
 				'label_diagnosis' => 'التشخيص',
 				'label_solution' => 'الحل',
@@ -207,7 +207,7 @@ if ( ! function_exists( 'kayan_seed_home_defaults' ) ) {
 			'city__widget' => array(
 				'before_title' => 'مناطق الخدمة',
 				'title' => 'خدماتنا في جميع {%إمارات الدولة%}',
-				'content' => 'أينما كنت في الإمارات، فريق '.esc_html( get_bloginfo('name') ).' قريب منك وجاهز للخدمة.',
+				'content' => 'أينما كنت في '.( function_exists( 'kayan_i18n_country_in_phrase' ) ? kayan_i18n_country_in_phrase() : 'منطقتك' ).'، فريق '.esc_html( get_bloginfo('name') ).' قريب منك وجاهز للخدمة.',
 				'map_title' => 'تغطية كاملة لـ 7 إمارات',
 				'map_sub' => 'استجابة سريعة وفريق محلي في كل إمارة.',
 				'cards_mode' => 'auto',
@@ -224,7 +224,7 @@ if ( ! function_exists( 'kayan_seed_home_defaults' ) ) {
 			'rukn_certs' => array(
 				'before_title' => 'الموثوقية',
 				'title' => 'التراخيص والشهادات {%والاعتمادات%}',
-				'content' => 'نعمل بشفافية كاملة وفق التراخيص والمعايير المعتمدة في دولة الإمارات.',
+				'content' => 'نعمل بشفافية كاملة وفق التراخيص والمعايير المعتمدة في '.( function_exists( 'kayan_i18n_country_in_phrase' ) ? kayan_i18n_country_in_phrase() : 'دولتك' ).'.',
 				'certs_items' => array(
 				array( 'icon'=>'<i class="fas fa-file-signature"></i>',   'cert_title'=>'رخصة تجارية',   'desc'=>'رخصة سارية لمزاولة نشاط الخدمات المنزلية.', 'badge'=>'موثّق',  'doc_label'=>'مستند الرخصة',  'doc_file'=>'', 'doc_url'=>'' ),
 				array( 'icon'=>'<i class="fas fa-building-columns"></i>', 'cert_title'=>'سجل تجاري',     'desc'=>'سجل تجاري معتمد لدى الجهات الرسمية.',        'badge'=>'موثّق',  'doc_label'=>'مستند السجل',   'doc_file'=>'', 'doc_url'=>'' ),
