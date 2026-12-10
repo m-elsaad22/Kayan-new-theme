@@ -115,25 +115,25 @@ function detect(){
   if(slug!=="/"&&slug.slice(-1)==="/")slug=slug.slice(0,-1);
   return{country:country,lang:lang,slug:slug};
 }
+function countryHome(country){
+  var homes=CFG.countryHomes||{};
+  if(homes[country]) return String(homes[country]).replace(/\/?$/,"/");
+  var path=CFG.countryPaths[country]||"";
+  return location.protocol+"//"+CFG.baseDomain+(path||"")+"/";
+}
 function buildURL(country,lang,slug){
-  var base=location.protocol+"//"+CFG.baseDomain;
-  var countryPath=CFG.countryPaths[country]||"";
+  var base=countryHome(country);
   var s=(slug&&slug!=="/")?String(slug).replace(/^\/+|\/+$/g,""):"";
   var parts=[];
   if(lang==="en") parts.push("en");
-  if(countryPath) parts.push(countryPath.replace(/^\/+|\/+$/g,""));
   if(s) parts.push(s);
-  return base+"/"+(parts.length?parts.join("/")+"/":"");
+  return base+(parts.length?parts.join("/")+"/":"");
 }
 function navigate(country,lang){
   var s=detect();
   var url=buildURL(country,lang,s.slug);
   try{localStorage.setItem(CFG.storageKey,JSON.stringify({country:country,lang:lang,ts:Date.now()}));}catch(e){}
-  fetch(url,{method:"HEAD"}).then(function(r){
-    window.location.href=r.ok?url:(location.protocol+"//"+CFG.baseDomain+(CFG.countryPaths[country]||"")+"/");
-  }).catch(function(){
-    window.location.href=location.protocol+"//"+CFG.baseDomain+(CFG.countryPaths[country]||"")+"/";
-  });
+  window.location.href=url;
 }
 function ids(suffix){
   suffix=suffix||"";

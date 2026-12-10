@@ -79,7 +79,12 @@ class Kayan_Country_Engine {
 	public function get_default() {
 		$default = self::DEFAULT_CODE;
 
-		if ( function_exists( 'yc_get_option' ) ) {
+		if ( function_exists( 'kayan_i18n_this_install_country' ) ) {
+			$from_path = kayan_i18n_this_install_country();
+			if ( is_string( $from_path ) && $this->exists( $from_path ) ) {
+				$default = $this->normalize( $from_path );
+			}
+		} elseif ( function_exists( 'yc_get_option' ) ) {
 			$stored = yc_get_option( 'kayan_i18n_default_country' );
 			if ( is_string( $stored ) && $this->exists( $stored ) ) {
 				$default = $this->normalize( $stored );
@@ -162,6 +167,10 @@ class Kayan_Country_Engine {
 			'bh' => array( 'path' => '/bh', 'label_ar' => 'البحرين', 'label_en' => 'Bahrain' ),
 			'om' => array( 'path' => '/om', 'label_ar' => 'عمان', 'label_en' => 'Oman' ),
 			'eg' => array( 'path' => '/eg', 'label_ar' => 'مصر', 'label_en' => 'Egypt' ),
+			'iq' => array( 'path' => '/iq', 'label_ar' => 'العراق', 'label_en' => 'Iraq' ),
+			'jo' => array( 'path' => '/jo', 'label_ar' => 'الأردن', 'label_en' => 'Jordan' ),
+			'sy' => array( 'path' => '/sy', 'label_ar' => 'سوريا', 'label_en' => 'Syria' ),
+			'lb' => array( 'path' => '/lb', 'label_ar' => 'لبنان', 'label_en' => 'Lebanon' ),
 		);
 	}
 }

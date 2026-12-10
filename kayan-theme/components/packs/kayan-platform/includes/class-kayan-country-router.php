@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Kayan_Country_Router {
 
-	const REWRITE_VERSION = '3.0.0';
+	const REWRITE_VERSION = '3.0.1';
 
 	/** @var Kayan_Country_Engine */
 	private $countries;
@@ -317,6 +317,9 @@ class Kayan_Country_Router {
 		 * @param string[] $codes Country codes.
 		 */
 		$codes = apply_filters( 'kayan_platform_routable_country_codes', $codes );
+		if ( function_exists( 'kayan_i18n_is_hub_install' ) && ! kayan_i18n_is_hub_install() ) {
+			return '';
+		}
 		return implode( '|', array_filter( (array) $codes ) );
 	}
 }
