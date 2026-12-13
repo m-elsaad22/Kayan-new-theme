@@ -37,7 +37,13 @@ $metaboxes['CategoryOptions'] = array(
 			'type'=>'SwitchBox',
 			'id'=>'hide_category_switch',
 			'title'=>'هل تريد اخفاء الزر موقتا',
-		),	
+		),
+		array(
+			'type'=>'Text',
+			'id'=>'kayan_landing_url',
+			'title'=>'رابط صفحة الخدمة',
+			'disc'=>'إن وُجد، كروت الصفحة الرئيسية تفتح هذه الصفحة بدل أرشيف التصنيف.',
+		),
 	),
 );
 $metaboxes['CategoryVideo'] = array(

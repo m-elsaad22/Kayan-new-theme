@@ -102,7 +102,7 @@ class Category extends YC__WidgetsMachine {
 					'title'    => $category->name,
 					'desc'     => wp_trim_words( $category->description, 15 ),
 					'features' => $features,
-					'url'      => get_term_link( $category ),
+					'url'      => function_exists( 'kayan_category_card_url' ) ? kayan_category_card_url( $category ) : get_term_link( $category ),
 				);
 			}
 		}
@@ -202,7 +202,7 @@ class Category extends YC__WidgetsMachine {
 					'id'=>'cards_mode',
 					'title'=>'طريقة عرض الكروت',
 					'options'=>array(
-						'auto'  =>'تلقائي — من تصنيفات ووردبريس',
+						'auto'  =>'تلقائي — من تصنيفات ووردبريس (يفتح صفحة الخدمة إن وُضع رابطها في إعدادات التصنيف)',
 						'manual'=>'يدوي — كروت كاملة التحكم',
 					)
 				),
@@ -220,7 +220,7 @@ class Category extends YC__WidgetsMachine {
 				array(
 			        'type'    => 'Taxonomy-CheckBox',
 			        'id'      => 'taxonomy_option',
-			        'title'   => 'اختار التصنيفات',
+			        'title'   => 'اختار التصنيفات (الرابط من حقل صفحة الخدمة في التصنيف إن وُجد)',
                     'taxonomy_name' => 'category',
                     'pre'=>10
 			    ),
