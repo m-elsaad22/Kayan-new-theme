@@ -87,7 +87,17 @@ assert_true( false === strpos( $fm, 'rand()' ), 'FieldsMachine no rand() cache b
 # 5) Booking inject no longer requires in_the_loop
 $book = file_get_contents( "$theme/components/packs/kayan-booking/setup.php" );
 assert_true( false === strpos( $book, '! in_the_loop()' ), 'booking no in_the_loop gate' );
+assert_true( false === strpos( $book, '! is_main_query()' ), 'booking no is_main_query gate' );
+assert_true( false !== strpos( $book, 'get_all_services' ), 'booking falls back to all services' );
 assert_true( false !== strpos( $book, 'kayan_icon_html' ), 'booking uses kayan_icon_html' );
+
+$cpt = file_get_contents( "$theme/components/packs/kayan-cpt/setup.php" );
+assert_true( false !== strpos( $cpt, 'kayan_cpt_fix_singular_request' ), 'cpt request filter for empty page/lang' );
+assert_true( false !== strpos( $cpt, 'kayan_cpt_parse_singular_request' ), 'cpt parse_request ID resolver' );
+assert_true( false !== strpos( $cpt, 'kayan_cpt_flushed_v131' ), 'cpt rewrite flush v131' );
+
+$syntax = file_get_contents( "$theme/syntax.php" );
+assert_true( false !== strpos( $syntax, "'' !== (string) \$_GET['page']" ), 'Locate skips empty page redirect' );
 
 # 6) Stub WP helpers and test icon rendering
 if ( ! function_exists( 'esc_attr' ) ) {
