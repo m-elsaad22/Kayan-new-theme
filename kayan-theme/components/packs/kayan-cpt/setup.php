@@ -153,18 +153,118 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 	}
 	add_action( 'init', 'kayan_cpt_register', 5 );
 
+	/**
+	 * Polylang + WP core rewrite `...(?:/([0-9]+))?` leaves page="" on
+	 * /services/{slug}/ which 404s the CPT singular. Also add lang=ar
+	 * so hide_default Arabic URLs resolve.
+	 */
+	function kayan_cpt_fix_singular_request( $vars ) {
+		if ( ! is_array( $vars ) ) {
+			return $vars;
+		}
+		if ( isset( $vars['page'] ) && ( '' === $vars['page'] || null === $vars['page'] ) ) {
+			unset( $vars['page'] );
+		}
+		$cpts = array( 'services', 'reviews', 'faqs', 'pricing', 'portfolio', 'before_after' );
+		foreach ( $cpts as $cpt ) {
+			if ( ! empty( $vars[ $cpt ] ) && empty( $vars['lang'] ) && empty( $vars['kayan_lang'] ) ) {
+				$vars['lang'] = function_exists( 'pll_default_language' ) ? (string) pll_default_language() : 'ar';
+				if ( '' === $vars['lang'] ) {
+					$vars['lang'] = 'ar';
+				}
+				break;
+			}
+		}
+		return $vars;
+	}
+	add_filter( 'request', 'kayan_cpt_fix_singular_request', 0 );
+
+	/**
+	 * Resolve /services/{slug}/ by ID, bypassing Polylang language joins that 404
+	 * name-based CPT queries even when the service exists (p=ID still works).
+	 */
+	function kayan_cpt_parse_singular_request( $wp ) {
+		if ( is_admin() || ! is_object( $wp ) || empty( $wp->request ) ) {
+			return;
+		}
+		$map = array(
+			'services'     => 'services',
+			'reviews'      => 'reviews',
+			'faqs'         => 'faqs',
+			'pricing'      => 'pricing',
+			'portfolio'    => 'portfolio',
+			'before-after' => 'before_after',
+		);
+		$path = trim( (string) $wp->request, '/' );
+		if ( 0 === strpos( $path, 'en/' ) ) {
+			$path = substr( $path, 3 );
+		}
+		foreach ( $map as $slug => $post_type ) {
+			$prefix = $slug . '/';
+			if ( 0 !== strpos( $path, $prefix ) ) {
+				continue;
+			}
+			$name = trim( substr( $path, strlen( $prefix ) ), '/' );
+			if ( '' === $name || false !== strpos( $name, '/' ) ) {
+				continue;
+			}
+			$found = get_posts( array(
+				'name'             => $name,
+				'post_type'        => $post_type,
+				'post_status'      => 'publish',
+				'posts_per_page'   => 1,
+				'suppress_filters' => true,
+				'no_found_rows'    => true,
+			) );
+			if ( empty( $found ) ) {
+				return;
+			}
+			$wp->query_vars = array(
+				'post_type' => $post_type,
+				'p'         => (int) $found[0]->ID,
+			);
+			return;
+		}
+	}
+	add_action( 'parse_request', 'kayan_cpt_parse_singular_request', 1 );
+
+	function kayan_cpt_register_singular_rewrites() {
+		$cpts = array(
+			'services'     => 'services',
+			'reviews'      => 'reviews',
+			'faqs'         => 'faqs',
+			'pricing'      => 'pricing',
+			'portfolio'    => 'portfolio',
+			'before_after' => 'before-after',
+		);
+		foreach ( $cpts as $type => $slug ) {
+			add_rewrite_rule(
+				'^' . $slug . '/([^/]+)/?$',
+				'index.php?lang=ar&' . $type . '=$matches[1]',
+				'top'
+			);
+			add_rewrite_rule(
+				'^en/' . $slug . '/([^/]+)/?$',
+				'index.php?lang=en&' . $type . '=$matches[1]',
+				'top'
+			);
+		}
+	}
+	add_action( 'init', 'kayan_cpt_register_singular_rewrites', 6 );
+
 	# ═══ إعادة توليد روابط دائمة مرة واحدة بعد التفعيل ═══
 	function kayan_cpt_flush() {
 		kayan_cpt_register();
+		kayan_cpt_register_singular_rewrites();
 		flush_rewrite_rules();
 	}
 	add_action( 'after_switch_theme', 'kayan_cpt_flush' );
 
 	# علم يضمن flush تلقائي مرة واحدة عند أول تحميل بعد تحديث القالب
 	function kayan_cpt_maybe_flush() {
-		if ( get_option( 'kayan_cpt_flushed_v130' ) !== 'yes' ) {
+		if ( get_option( 'kayan_cpt_flushed_v131' ) !== 'yes' ) {
 			flush_rewrite_rules();
-			update_option( 'kayan_cpt_flushed_v130', 'yes' );
+			update_option( 'kayan_cpt_flushed_v131', 'yes' );
 		}
 	}
 	add_action( 'init', 'kayan_cpt_maybe_flush', 99 );

@@ -6,7 +6,7 @@ class ThemeStatic extends ThemeTree {
 		if( !is_admin() ) {
 			$currentURL = $this->GetCurrentURL();
 
-			if( isset($_GET['page']) ) {
+			if( isset($_GET['page']) && '' !== (string) $_GET['page'] && ! get_query_var( 'services' ) ) {
 				$currentURL = str_replace(array('/?page=', '?page='), '/page/', $currentURL);
 				wp_redirect($currentURL);
 				die();

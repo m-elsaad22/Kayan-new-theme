@@ -52,6 +52,22 @@ if ( ! class_exists( 'Kayan_Booking' ) ) {
 
 		# ═══════════ الخدمات المرتبطة بتصنيف مقال ═══════════
 
+		public static function get_all_services() {
+			$posts = get_posts( array(
+				'post_type'      => 'services',
+				'post_status'    => 'publish',
+				'posts_per_page' => 100,
+				'orderby'        => 'menu_order',
+				'order'          => 'ASC',
+				'no_found_rows'  => true,
+			) );
+			$out = array();
+			foreach ( $posts as $p ) {
+				$out[] = self::format_service( $p );
+			}
+			return $out;
+		}
+
 		public static function get_linked_services( $category_id ) {
 			$category_id = absint( $category_id );
 			if ( ! $category_id ) return array();
@@ -184,8 +200,8 @@ if ( ! class_exists( 'Kayan_Booking' ) ) {
 
 		public function InjectWizard( $content ) {
 			# ملاحظة: قوالب @single تستدعي the_content() خارج حلقة WP التقليدية
-			# (Locate → Blade بدون the_post)، لذلك لا نستخدم in_the_loop().
-			if ( is_admin() || ! is_singular( array( 'post', 'services' ) ) || ! is_main_query() ) {
+			# (Locate → Blade بدون the_post)، لذلك لا نستخدم in_the_loop() ولا is_main_query().
+			if ( is_admin() || ! is_singular( array( 'post', 'services' ) ) ) {
 				return $content;
 			}
 			# منع الحقن المكرر عند استدعاءات the_content الثانوية
@@ -210,6 +226,9 @@ if ( ! class_exists( 'Kayan_Booking' ) ) {
 				$services = array();
 				foreach ( $cats as $cat_id ) {
 					$services = array_merge( $services, self::get_linked_services( $cat_id ) );
+				}
+				if ( empty( $services ) ) {
+					$services = self::get_all_services();
 				}
 				if ( empty( $services ) ) return $content;
 
