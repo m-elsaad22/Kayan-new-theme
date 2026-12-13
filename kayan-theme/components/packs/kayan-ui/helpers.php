@@ -145,3 +145,40 @@ if ( ! function_exists( 'kayan_wa_build_url' ) ) {
 		return 'https://wa.me/' . $digits . '?text=' . rawurlencode( $message );
 	}
 }
+
+if ( ! function_exists( 'kayan_category_card_url' ) ) {
+	/**
+	 * رابط كارت الخدمة: صفحة الهبوط إن وُجدت، وإلا أرشيف التصنيف.
+	 *
+	 * @param WP_Term|int $category تصنيف ووردبريس أو معرّفه.
+	 * @return string
+	 */
+	function kayan_category_card_url( $category ) {
+		if ( is_numeric( $category ) ) {
+			$category = get_term( (int) $category, 'category' );
+		}
+		if ( ! $category || is_wp_error( $category ) ) {
+			return home_url( '/' );
+		}
+
+		$landing_url = trim( (string) get_term_meta( $category->term_id, 'kayan_landing_url', true ) );
+		if ( $landing_url !== '' ) {
+			return $landing_url;
+		}
+
+		$landing_post = absint( get_term_meta( $category->term_id, 'kayan_landing_post_id', true ) );
+		if ( $landing_post ) {
+			$permalink = get_permalink( $landing_post );
+			if ( $permalink && ! is_wp_error( $permalink ) ) {
+				return $permalink;
+			}
+		}
+
+		$link = get_term_link( $category );
+		if ( is_wp_error( $link ) || empty( $link ) ) {
+			return home_url( '/' );
+		}
+
+		return $link;
+	}
+}
